@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+venv*/
+build/
+dist/
+
+# Runs / outputs
+logs/
+outputs/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Archives for copying to Perun
+*.tar.gz
+
+# Downloaded datasets (python -m fl_netmon.download)
+data/

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arena-fl-netmon"
+version = "0.1.0"
+description = "EOSC-ARENA demo: federated GRU forecasting on time series (network monitoring, household power) with Flower"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "flwr[simulation]==1.30.0",
+    # Not pinned: on Perun (aarch64 + GH200) the CUDA build comes from a plain `pip install torch`.
+    "torch>=2.6",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fl_netmon"]
+
+[tool.flwr.app]
+publisher = "eosc-arena"
+
+[tool.flwr.app.components]
+serverapp = "fl_netmon.server_app:app"
+clientapp = "fl_netmon.client_app:app"
+
+# Override any of these with: flwr run . local --run-config "num-server-rounds=30 seed=1"
+# Full description of every key: docs/configuration.md
+[tool.flwr.app.config]
+dataset = "network-monitoring"  # network-monitoring | household-power
+num-server-rounds = 5
+num-clients = 3             # must equal num-supernodes (federation config); the server waits for all of them
+fraction-train = 1.0        # full participation: all clients train every round
+fraction-evaluate = 1.0     # clients also report loss on their local validation split
+local-epochs = 1
+batch-size = 128
+learning-rate = 0.01
+seed = 0
+device = "auto"             # auto | cpu | cuda
+data-dir = ""               # where datasets are downloaded/read; empty = $FL_NETMON_DATA_DIR or ./data
+out-dir = "outputs"
