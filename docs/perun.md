@@ -172,9 +172,9 @@ A successful log ends with
 and shows `device=cuda` for the server and `Received 3 results and 0 failures` for every round.
 Results are in `outputs/<experiment>/` (see [configuration.md](configuration.md#outputs)).
 
-Timing in our tests (3 clients, network monitoring): the first round takes about 40 s (start-up
-of the simulation), the following rounds well under a second each. Household power has about
-6.5 times more training windows, so its rounds take correspondingly longer. Waiting time in the queue was usually a minute
+Timing in our tests (3 clients, one GH200): the first round takes 30–40 s (start-up of the
+simulation); after that a round takes about 0.3 s for network monitoring and 0.6–0.8 s for
+household power. A 30-round job finishes in a few minutes. Waiting time in the queue was usually a minute
 or two.
 
 ## 5. Run interactively (for debugging)

@@ -123,7 +123,9 @@ All values are on the scaled data ([0, 1]).
 | untrained model (round 0) | 0.127 | 0.142 |
 | after 5 rounds | 0.0067 | 0.0058 |
 | after 30 rounds | 0.0021 | 0.0057 |
-| time per round (after the first) | about 1 s | about 4.5 s |
+| time per round on CPU (after the first) | about 1 s | about 4.5 s |
 
-Household power improves little after about 10 rounds. A 30-round network-monitoring run on one
-Perun GPU gave 0.0023. These are single runs; expect some spread between seeds.
+Household power improves little after about 10 rounds. On one Perun GPU (GH200), the same
+30-round runs gave 0.0024 (network monitoring) and 0.0057 (household power); round 0 is
+identical, later rounds differ slightly because GPU arithmetic is not exactly reproducible.
+These are single runs; expect some spread between seeds.
