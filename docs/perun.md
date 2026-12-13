@@ -1,6 +1,6 @@
-# Running on Perun (SAV) with 1 GPU
+# Running on Perun (SAS) with 1 GPU
 
-Perun is the supercomputer of the Slovak Academy of Sciences (SAV) in Bratislava.
+Perun is the supercomputer of the Slovak Academy of Sciences (SAS) in Bratislava.
 User documentation: <https://userdocs.hpc.sav.sk/>. (The "PERUN" at TUKE Košice is a different
 machine; its documentation does not apply.)
 

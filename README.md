@@ -4,7 +4,7 @@ A small, complete **federated learning (FL)** example for the EOSC-ARENA project
 clients jointly train a **GRU forecaster** on time series without sharing their data.
 Two public datasets are supported: **network monitoring** (network traffic) and
 **household power consumption**. Built with [Flower](https://flower.ai) 1.30 (simulation
-engine) and PyTorch. It runs on a laptop (CPU) or on the **Perun** supercomputer (SAV,
+engine) and PyTorch. It runs on a laptop (CPU) or on the **Perun** supercomputer (SAS,
 Bratislava) on 1 GPU via Slurm.
 
 The data pipelines and the model are taken from earlier work on these datasets by the authors:
@@ -159,7 +159,7 @@ If you use this code, please cite:
 ## Acknowledgements
 
 Developed within the EOSC-ARENA project (Horizon Europe). Computations were run on the Perun
-supercomputer at the Slovak Academy of Sciences (SAV).
+supercomputer at the Slovak Academy of Sciences (SAS).
 
 ## License
 
