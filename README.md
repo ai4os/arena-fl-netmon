@@ -94,7 +94,7 @@ Short version (full guide, including the one-time setup, in [docs/perun.md](docs
 srun -A <account> -p gpu_short -N1 -G1 -c 16 -t 01:00:00 --pty /bin/bash
 module load Python/3.12.3-GCCcore-13.3.0
 python -m venv ~/venvs/fl-netmon-gpu && source ~/venvs/fl-netmon-gpu/bin/activate
-pip install --upgrade pip && pip install torch && pip install -e ~/arena-fl-netmon
+pip install --upgrade pip && pip install torch && pip install -e "$HOME/arena-fl-netmon[dev]"
 exit
 
 # every run, from the repository root on the login node

@@ -95,9 +95,10 @@ python -m venv ~/venvs/fl-netmon-gpu
 source ~/venvs/fl-netmon-gpu/bin/activate
 python -m pip install --upgrade pip
 python -m pip install torch                 # CUDA build for aarch64, about 3.3 GB
-python -m pip install -e ~/arena-fl-netmon
+python -m pip install -e "$HOME/arena-fl-netmon[dev]"   # [dev] adds pytest for the quick checks
 python -c "import torch, flwr; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), flwr.__version__)"
 cd ~/arena-fl-netmon && python -m fl_netmon.download   # datasets into data/ (about 24 MB)
+python -m pytest tests -q                   # optional quick checks, expect "11 passed"
 exit                                        # leave the node, free the GPU
 ```
 
